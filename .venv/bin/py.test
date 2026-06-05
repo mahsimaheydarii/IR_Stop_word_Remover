@@ -1,5 +1,5 @@
 #!/bin/sh
-'''exec' "/home/jamshid/Documents/docs/btu/Courses/Courses/Information retrieval/ir_pr02_template_v1.3/.venv/bin/python3" "$0" "$@"
+'''exec' "/Users/heidari/Downloads/ir_pr02_template_v1.3 2/.venv/bin/python3.11" "$0" "$@"
 ' '''
 # -*- coding: utf-8 -*-
 import re
