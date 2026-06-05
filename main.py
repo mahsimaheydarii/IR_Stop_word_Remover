@@ -1,11 +1,9 @@
-import my_module
 import re
 import os
 
 from test_wrapper import (
     load_documents_from_url,
     linear_boolean_search,
-    remove_stopwords_by_list,
 )
 from my_module import remove_stop_words
 def load_stop_words(filename=os.path.join("public_tests", "englishST.txt")):
@@ -21,6 +19,7 @@ def print_menu():
     print("2. Search Documents")
     print("3. Apply stopword removal")
     print("4. Show documents")
+    print("5. Export filtered documents to file")  # new
     print("0. Exit")
     print("=" * 50)
 
@@ -112,6 +111,39 @@ def show_documents_ui(collection):
         print(doc)
 
 
+def export_filtered_documents(collection):
+    if not collection:
+        print("No collection loaded")
+        return
+
+    if not any(doc._filtered_terms for doc in collection):
+        print("No filtered terms found. Please run stopword removal first")
+        return
+
+    filename = input("ENTER OUTPUT FILENAME (E.G. FILTERED_DOCUMENTS.TXT ")
+    if not filename:
+        filename = " filtered_documents.txt"
+
+    try:
+        with open(filename, "w", encoding="utf-8") as f:
+            for doc in collection:
+                f.write("=" * 60 + "\n")
+                f.write(f"ID:   D{str(doc.document_id).zfill(3)}\n")
+                f.write(f"Title:  {doc.title}\n")
+                f.write(f"Author: {doc.author}\n")
+                f.write(f"Origin: {doc.origin}\n")
+                f.write("-" * 60 + "\n")
+                f.write("Original terms:\n")
+                f.write(" ".join(doc.terms) + "\n")
+                f.write("-" * 60 + "\n")
+                f.write("Filtered terms (stopwords removed):\n")
+                f.write(" ".join(doc._filtered_terms) + "\n")
+                f.write("\n")
+
+            print(f"Exported {len(collection)} documents to '{filename}'.")
+    except Exception as e:
+        print("Error while exporting:",e)
+
 def main():
     collection = []
 
@@ -130,6 +162,9 @@ def main():
 
         elif choice == "4":
             show_documents_ui(collection)
+
+        elif choice == "5":
+            export_filtered_documents(collection)
 
         elif choice == "0":
             print("Goodbye.")
