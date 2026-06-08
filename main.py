@@ -19,7 +19,7 @@ def print_menu():
     print("2. Search Documents")
     print("3. Apply stopword removal")
     print("4. Show documents")
-    print("5. Export filtered documents to file")  # new
+    print("5. Export filtered documents to file")
     print("0. Exit")
     print("=" * 50)
 
