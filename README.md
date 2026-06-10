@@ -1,7 +1,7 @@
 # Information Retrieval Project 
 
 ## Description 
-This project implements Bollean search and text preprocessing techniques 
+This project implements Boolean search and text preprocessing techniques 
 This It covers document loading from the web, stopword removal (by list and by frequency), and Boolean search over a document collection. 
 
 
