@@ -28,16 +28,22 @@ python main.py
 
 # Structure of project
 
-ir_pr02_template_v1.3/   
-├── main.py
-├── document.py
-├── my_module.py
-├── README.md
-├──test_wrapper.txt
-└──CHANGELOG.txt 
+## Project Structure
 
-public_tests/  
-├── test_pr02_t2.py
-├── test_pr02_t3.py
-├── test_pr02_t4.py
-└── englishST.txt
+```text
+.
+├── ir_pr02_template_v1.3/
+│   ├── main.py
+│   ├── document.py
+│   ├── my_module.py
+│   ├── README.md
+│   ├── test_wrapper.txt
+│   └── CHANGELOG.txt
+│
+└── public_tests/
+    ├── test_pr02_t2.py
+    ├── test_pr02_t3.py
+    ├── test_pr02_t4.py
+    └── englishST.txt
+```
+
